@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Elena y Javi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="pantalla-sobre">
+        <div class="sobre" onclick="abrirInvitacion()">
+            <div class="solapa"></div>
+            <div class="cuerpo-sobre"></div>
+            <div class="sello">❤</div>
+            <p class="instruccion">Toca para abrir</p>
+        </div>
+    </div>
+
+    <main id="contenido-boda" class="oculto">
+        
+        <section class="portada">
+            <p class="vivan">¡NOS CASAMOS!</p>
+            <h1>Elena & Javi</h1>
+            <p class="fecha">24 . 10 . 2026</p>
+            
+            <div id="cuenta-atras">
+                <div class="bloque">
+                    <span id="dias">-</span>
+                    <p>Días</p>
+                </div>
+                <div class="bloque">
+                    <span id="horas">-</span>
+                    <p>Hs</p>
+                </div>
+                <div class="bloque">
+                    <span id="minutos">-</span>
+                    <p>Min</p>
+                </div>
+            </div>
+
+            <div class="flecha">↓</div>
+        </section>
+
+        <section class="info">
+            <div class="contenedor">
+                <p class="cita">"El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección."</p>
+                <div class="divisor"></div>
+                <h2>¡Estáis invitados!</h2>
+                <p>Estamos preparando cada detalle con mucho cariño.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
