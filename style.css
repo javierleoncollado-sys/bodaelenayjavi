@@ -8,16 +8,17 @@ body {
 }
 
 /* ESTILO DEL SOBRE */
-#pantalla-sobre {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100vh;
-    background-color: #e5ddd0; /* Color de fondo suave */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-    transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+#.flecha {
+    margin-top: 40px;
+    font-size: 2rem;
+    animation: saltar 2s infinite;
+}
+
+@keyframes saltar {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
 }
 
 .sobre {
@@ -40,18 +41,49 @@ body {
 
 .sello {
     position: absolute;
-    top: 80px; left: 50%;
+    top: 80px;
+    left: 50%;
     transform: translateX(-50%);
-    width: 50px; height: 50px;
-    background-color: #a67c52;
-    color: white;
-    border-radius: 50%;
+    width: 70px; /* Un poco más grande para las iniciales */
+    height: 70px;
+    
+    /* Color Blanco Hueso / Crema */
+    background-color: #f4f1ea; 
+    
+    /* Forma irregular de la cera */
+    border-radius: 42% 58% 51% 49% / 54% 43% 57% 46%; 
+    
+    /* Efecto 3D: Sombra exterior y sombras internas para relieve */
+    box-shadow: 
+        0 4px 10px rgba(0,0,0,0.2),            /* Sombra caída */
+        inset 4px 4px 8px rgba(255,255,255,0.8), /* Brillo interno */
+        inset -4px -4px 10px rgba(0,0,0,0.1);    /* Sombra interna */
+    
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 20px;
-    z-index: 3;
-    box-shadow: 0 4px 5px rgba(0,0,0,0.2);
+    
+    /* Estilo de las letras E & J */
+    color: #8c7a65; /* Color del grabado */
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.5), -1px -1px 1px rgba(0,0,0,0.2); /* Efecto grabado */
+    
+    z-index: 10;
+    cursor: pointer;
+    border: 2px solid #efebe1;
+}
+
+/* Un pequeño detalle: el borde irregular que rodea el sello */
+.sello::before {
+    content: '';
+    position: absolute;
+    width: 85%;
+    height: 85%;
+    border-radius: 50%;
+    border: 1px solid rgba(140, 122, 101, 0.2); /* Círculo fino del grabado */
+}
 }
 
 .instruccion {
