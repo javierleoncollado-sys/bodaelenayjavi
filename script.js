@@ -1,37 +1,28 @@
 function abrirInvitacion() {
-    console.log("Intentando abrir...");
-    
-    const sobre = document.getElementById('pantalla-sobre');
-    const contenido = document.getElementById('contenido-boda');
+    document.querySelector('.envelope-wrapper').classList.add('abrir');
 
-    // 1. Quitamos la protección del scroll
-    document.body.style.overflow = 'auto';
-
-    // 2. Mostramos el contenido (la foto y nombres)
-    contenido.classList.remove('oculto');
-
-    // 3. Subimos el sobre
-    sobre.style.transform = 'translateY(-100%)';
-
-    // 4. Lo borramos del mapa tras 1 segundo para que no moleste más
     setTimeout(() => {
-        sobre.style.display = 'none';
-    }, 1000);
+        const sobre = document.getElementById('pantalla-sobre');
+        sobre.style.opacity = '0';
+        setTimeout(() => {
+            sobre.classList.add('oculto');
+            document.getElementById('contenido-boda').classList.remove('oculto');
+            document.body.style.overflow = 'auto';
+        }, 1000);
+    }, 2000);
 }
 
-// Lógica del contador (la dejamos igual que antes)
-const fechaBoda = new Date(2026, 9, 24, 0, 0, 0).getTime();
-function actualizarReloj() {
-    const ahora = new Date().getTime();
-    const distancia = fechaBoda - ahora;
-    if (document.getElementById('dias')) {
-        const d = Math.floor(distancia / (1000 * 60 * 60 * 24));
-        const h = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-        document.getElementById('dias').innerText = d;
-        document.getElementById('horas').innerText = h;
-        document.getElementById('minutos').innerText = m;
+function countdown() {
+    const target = new Date('October 24, 2026 18:00:00').getTime();
+    const now = new Date().getTime();
+    const gap = target - now;
+
+    if (gap > 0) {
+        document.getElementById('dias').innerText = Math.floor(gap / (1000 * 60 * 60 * 24));
+        document.getElementById('horas').innerText = Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById('minutos').innerText = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById('segundos').innerText = Math.floor((gap % (1000 * 60)) / 1000);
     }
 }
-setInterval(actualizarReloj, 1000);
-actualizarReloj();
+setInterval(countdown, 1000);
+countdown();

@@ -3,55 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boda de Elena y Javi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <title>Elena & Javi - Boda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div id="pantalla-sobre">
-        <div class="sobre" onclick="abrirInvitacion()">
-            <div class="solapa"></div>
-            <div class="cuerpo-sobre"></div>
-            <div class="sello">E & J</div>
+        <div class="envelope-wrapper" onclick="abrirInvitacion()">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                
+                <div class="card">
+                    <div class="card-text">
+                        <p class="nombres-invitacion">Elena & Javi</p>
+                        <p class="fecha-invitacion">24 . 10 . 2026</p>
+                    </div>
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="flap">
+                    <div class="wax-seal">E&J</div>
+                </div>
+            </div>
             <p class="instruccion">Toca para abrir</p>
         </div>
     </div>
 
     <main id="contenido-boda" class="oculto">
-        
         <section class="portada">
-            <p class="vivan">¡NOS CASAMOS!</p>
+            <p class="header-fecha">24 DE OCTUBRE DE 2026</p>
             <h1>Elena & Javi</h1>
-            <p class="fecha">24 . 10 . 2026</p>
             
             <div id="cuenta-atras">
-                <div class="bloque">
-                    <span id="dias">-</span>
-                    <p>Días</p>
-                </div>
-                <div class="bloque">
-                    <span id="horas">-</span>
-                    <p>Hs</p>
-                </div>
-                <div class="bloque">
-                    <span id="minutos">-</span>
-                    <p>Min</p>
-                </div>
-            </div>
-
-            <div class="flecha">↓</div>
-        </section>
-
-        <section class="info">
-            <div class="contenedor">
-                <p class="cita">"El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección."</p>
-                <div class="divisor"></div>
-                <h2>¡Estáis invitados!</h2>
-                <p>Estamos preparando cada detalle con mucho cariño.</p>
+                <div class="reloj-bloque"><span id="dias">00</span><p>Días</p></div>
+                <div class="reloj-bloque"><span id="horas">00</span><p>Horas</p></div>
+                <div class="reloj-bloque"><span id="minutos">00</span><p>Min</p></div>
+                <div class="reloj-bloque"><span id="segundos">00</span><p>Seg</p></div>
             </div>
         </section>
-    </main>
+
+        <section class="seccion-finca">
+    <div class="contenedor-gif">
+        <img src="san bernardo.gif" alt="Iglesia San Bernardo" class="gif-iglesia">
+    </div>
+    <div class="finca-info">
+        <h2>La Ceremonia</h2>
+        <p class="texto-iglesia">Nos vemos en la Parroquia de San Bernardo para celebrar este día tan especial.</p>
+    </div>
+</section>
 
     <script src="script.js"></script>
 </body>
